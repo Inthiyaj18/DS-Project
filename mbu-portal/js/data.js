@@ -3517,3 +3517,271 @@ const moduleConfigs = [
 /* ---- The array used by the modules pages ---- */
 moduleConfigs.forEach(function (c) { if (!c.subjectId) c.subjectId = SUBJECT_DEFAULT_ID; });
 const modules = moduleConfigs.map(buildModule);
+
+/*=====================================================================/ 
+   DEFAULT SKILLS  (skills.html)
+
+   A few starter entries relevant to the portal's subjects so the page is
+   useful on first open.  Every entry is an ordinary record: edit, delete
+   or add more in Edit Mode; the lists travel with Export / Import / Reset.
+   `certifications` stays empty - add your own real certificates there.
+   ===================================================================== */
+const defaultSkills = {
+  learned: [
+    {
+      id: "default-skill-python",
+      subjectId: "data-science",
+      name: "Python",
+      category: "Programming",
+      level: "Intermediate",
+      link: "",
+      notes: "Core language used across every Data Science experiment in the portal.",
+      createdAt: "",
+      updatedAt: ""
+    },
+    {
+      id: "default-skill-numpy-pandas",
+      subjectId: "data-science",
+      name: "NumPy & Pandas",
+      category: "Data Analysis",
+      level: "Intermediate",
+      link: "",
+      notes: "Arrays, DataFrames, cleaning, filtering and aggregation from the lab experiments.",
+      createdAt: "",
+      updatedAt: ""
+    },
+    {
+      id: "default-skill-visualization",
+      subjectId: "data-science",
+      name: "Data Visualization",
+      category: "Visualization",
+      level: "Intermediate",
+      link: "",
+      notes: "Matplotlib and Seaborn plots for exploring and presenting data.",
+      createdAt: "",
+      updatedAt: ""
+    },
+    {
+      id: "default-skill-statistics",
+      subjectId: "data-science",
+      name: "Statistics for Data Science",
+      category: "Mathematics",
+      level: "Intermediate",
+      link: "",
+      notes: "Descriptive statistics, probability and hypothesis testing used in analysis.",
+      createdAt: "",
+      updatedAt: ""
+    },
+    {
+      id: "default-skill-cloud-fundamentals",
+      subjectId: "cloud-computing",
+      name: "Cloud Computing Fundamentals",
+      category: "Cloud",
+      level: "Beginner",
+      link: "",
+      notes: "Cloud models, virtualization and service architectures from the Cloud Computing subject.",
+      createdAt: "",
+      updatedAt: ""
+    }
+  ],
+  toLearn: [
+    {
+      id: "default-skill-ml",
+      subjectId: "data-science",
+      name: "Machine Learning with scikit-learn",
+      category: "Machine Learning",
+      priority: "High",
+      target: "2027",
+      link: "",
+      notes: "Supervised and unsupervised learning workflows, model evaluation and tuning.",
+      createdAt: "",
+      updatedAt: ""
+    },
+    {
+      id: "default-skill-sql",
+      subjectId: "data-science",
+      name: "SQL",
+      category: "Databases",
+      priority: "High",
+      target: "2027",
+      link: "",
+      notes: "Querying, joining and aggregating relational data for analysis.",
+      createdAt: "",
+      updatedAt: ""
+    },
+    {
+      id: "default-skill-powerbi-tableau",
+      subjectId: "data-science",
+      name: "Power BI & Tableau",
+      category: "Visualization",
+      priority: "Medium",
+      target: "2027",
+      link: "",
+      notes: "Interactive dashboards and reports for business data.",
+      createdAt: "",
+      updatedAt: ""
+    },
+    {
+      id: "default-skill-deep-learning",
+      subjectId: "data-science",
+      name: "Deep Learning (TensorFlow / PyTorch)",
+      category: "Machine Learning",
+      priority: "Medium",
+      target: "2027",
+      link: "",
+      notes: "Neural networks for vision, text and other unstructured data.",
+      createdAt: "",
+      updatedAt: ""
+    },
+    {
+      id: "default-skill-cloud-practitioner",
+      subjectId: "cloud-computing",
+      name: "Cloud Practitioner (AWS / Azure)",
+      category: "Cloud",
+      priority: "Medium",
+      target: "2027",
+      link: "",
+      notes: "Cloud services, security, pricing and deployment basics.",
+      createdAt: "",
+      updatedAt: ""
+    }
+  ],
+  handsOn: [
+    {
+      id: "default-hands-on-numpy-pandas",
+      subjectId: "data-science",
+      name: "NumPy & Pandas Data Analysis Lab",
+      category: "Data Analysis",
+      level: "Intermediate",
+      link: "",
+      notes: "Practised array operations, data cleaning and aggregation on the built-in lab experiments.",
+      createdAt: "",
+      updatedAt: ""
+    },
+    {
+      id: "default-hands-on-visualization",
+      subjectId: "data-science",
+      name: "Matplotlib & Seaborn Visualization Lab",
+      category: "Visualization",
+      level: "Intermediate",
+      link: "",
+      notes: "Built charts and plots to explore datasets and present findings.",
+      createdAt: "",
+      updatedAt: ""
+    },
+    {
+      id: "default-hands-on-cloud-notes",
+      subjectId: "cloud-computing",
+      name: "Cloud Computing Study Notes",
+      category: "Cloud",
+      level: "Beginner",
+      link: "",
+      notes: "Collected module notes, the course material PDF and the handout covering cloud models, virtualization and services.",
+      createdAt: "",
+      updatedAt: ""
+    }
+  ],
+  certifications: []
+};
+
+/*=====================================================================/ 
+   DEFAULT CAREER OPTIONS  (career.html)
+
+   A few starting roles that fit the portal's subjects.  Edit, delete or
+   add your own in Edit Mode; keep the roadmap specific to your goals.
+   ===================================================================== */
+const defaultCareers = [
+  {
+    id: "default-career-data-scientist",
+    subjectId: "data-science",
+    title: "Data Scientist",
+    overview: "Turns data into insights and predictive models using statistics, Python and machine learning.",
+    skills: ["Python", "Statistics", "Pandas", "Machine Learning", "SQL", "Data Visualization", "Communication"],
+    steps: [
+      "Learn Python and statistics fundamentals",
+      "Practise data cleaning and visualisation with NumPy, Pandas and Matplotlib",
+      "Study machine learning with scikit-learn",
+      "Build three or four end-to-end data science projects",
+      "Intern or contribute to real-world datasets",
+      "Specialise in a domain such as NLP, computer vision or analytics"
+    ],
+    outlook: "High demand across analytics, product and research teams",
+    link: "",
+    createdAt: "",
+    updatedAt: ""
+  },
+  {
+    id: "default-career-data-analyst",
+    subjectId: "data-science",
+    title: "Data Analyst",
+    overview: "Analyses business data with SQL, spreadsheets and dashboards to support everyday decisions.",
+    skills: ["SQL", "Excel", "Python or R", "Power BI / Tableau", "Statistics", "Data Storytelling"],
+    steps: [
+      "Master Excel and SQL queries",
+      "Learn Python or R for data analysis",
+      "Practise dashboarding with Power BI or Tableau",
+      "Complete case-study analyses on real datasets",
+      "Build a portfolio of dashboards and reports"
+    ],
+    outlook: "Strong entry-level demand in almost every industry",
+    link: "",
+    createdAt: "",
+    updatedAt: ""
+  },
+  {
+    id: "default-career-ml-engineer",
+    subjectId: "data-science",
+    title: "Machine Learning Engineer",
+    overview: "Builds, trains and deploys machine learning models as reliable production services.",
+    skills: ["Python", "Machine Learning", "Deep Learning", "Software Engineering", "APIs & Cloud", "Docker"],
+    steps: [
+      "Solidify Python and programming fundamentals",
+      "Learn machine learning and deep learning",
+      "Study data structures, algorithms and software design",
+      "Build and deploy ML projects behind APIs",
+      "Learn cloud platforms and containerisation",
+      "Contribute to open-source or internship projects"
+    ],
+    outlook: "Growing demand for people who can deploy models at scale",
+    link: "",
+    createdAt: "",
+    updatedAt: ""
+  },
+  {
+    id: "default-career-data-engineer",
+    subjectId: "data-science",
+    title: "Data Engineer",
+    overview: "Designs and maintains pipelines that collect, store and prepare data for analysis.",
+    skills: ["SQL", "Python", "Databases", "ETL Pipelines", "Cloud Storage", "Big Data Tools"],
+    steps: [
+      "Learn SQL and relational databases",
+      "Study Python for data processing",
+      "Understand ETL and data pipeline design",
+      "Learn cloud storage and data warehouses",
+      "Build a pipeline project end to end"
+    ],
+    outlook: "Very high demand as data volumes keep growing",
+    link: "",
+    createdAt: "",
+    updatedAt: ""
+  },
+  {
+    id: "default-career-cloud-engineer",
+    subjectId: "cloud-computing",
+    title: "Cloud Engineer",
+    overview: "Designs and maintains cloud infrastructure, services and deployments.",
+    skills: ["Cloud Models", "Virtualization", "Networking", "Linux", "Containers", "Security & Capacity Planning"],
+    steps: [
+      "Learn cloud computing fundamentals and service models (IaaS, PaaS, SaaS)",
+      "Study virtualization and networking basics",
+      "Gain hands-on experience with a major cloud provider",
+      "Learn containers and infrastructure as code",
+      "Prepare for a cloud certification",
+      "Build and document cloud deployment projects"
+    ],
+    outlook: "Cloud roles are among the fastest-growing in IT",
+    link: "",
+    createdAt: "",
+    updatedAt: ""
+  }
+];

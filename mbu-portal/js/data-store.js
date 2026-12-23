@@ -16,7 +16,7 @@
      A browser that saved data with an older version gets the missing
      built-in entries appended once, so new content is never hidden by
      an old localStorage snapshot (saved edits are kept). */
-  const CONTENT_VERSION = 3;
+  const CONTENT_VERSION = 4;
 
   function clone(obj) {
     return JSON.parse(JSON.stringify(obj || null));
@@ -37,12 +37,15 @@
       /* Hackathon entries. Also intentionally empty by default; added in
          Edit Mode on hackathon.html and exported with the bundle. */
       hackathons: [],
-      /* Skills the student has learned and wants to learn. Empty by
-         default; managed in Edit Mode on skills.html. */
-      skills: { learned: [], toLearn: [], handsOn: [], certifications: [] },
-      /* Career options created by the user. Empty by default; managed
-         in Edit Mode on career.html. */
-      careers: []
+      /* Starter skills the student has learned, wants to learn, has built
+         hands-on, and certifications (none by default).  Defined in data.js
+         and managed in Edit Mode on skills.html. */
+      skills: (typeof defaultSkills !== "undefined")
+        ? clone(defaultSkills)
+        : { learned: [], toLearn: [], handsOn: [], certifications: [] },
+      /* Starter career options; defined in data.js and managed in Edit
+         Mode on career.html. */
+      careers: (typeof defaultCareers !== "undefined") ? clone(defaultCareers) : []
     };
     return defaults;
   }
@@ -301,6 +304,37 @@
       if (m && !knownMod[entryKey(m, fallback)]) modules.push(clone(m));
     });
     merged.moduleConfigs = modules;
+
+    /* Starter skills and career options are appended per list by id, so
+       a browser that saved an older (empty) snapshot gets the built-in
+       ones once while its own entries are preserved.  Entries the user
+       later deletes stay deleted because the snapshot is stamped below. */
+    const skills = (merged.skills && typeof merged.skills === "object") ? merged.skills : {};
+    ["learned", "toLearn", "handsOn", "certifications"].forEach(function (kind) {
+      const list = Array.isArray(skills[kind]) ? skills[kind] : [];
+      const known = {};
+      list.forEach(function (e) { if (e && e.id != null) known[String(e.id)] = true; });
+      const builtins = (def.skills && Array.isArray(def.skills[kind])) ? def.skills[kind] : [];
+      builtins.forEach(function (e) {
+        if (e && e.id != null && !known[String(e.id)]) {
+          list.push(clone(e));
+          known[String(e.id)] = true;
+        }
+      });
+      skills[kind] = list;
+    });
+    merged.skills = skills;
+
+    const careers = Array.isArray(merged.careers) ? merged.careers : [];
+    const knownCareers = {};
+    careers.forEach(function (c) { if (c && c.id != null) knownCareers[String(c.id)] = true; });
+    (def.careers || []).forEach(function (c) {
+      if (c && c.id != null && !knownCareers[String(c.id)]) {
+        careers.push(clone(c));
+        knownCareers[String(c.id)] = true;
+      }
+    });
+    merged.careers = careers;
 
     merged.contentVersion = CONTENT_VERSION;
     return merged;
